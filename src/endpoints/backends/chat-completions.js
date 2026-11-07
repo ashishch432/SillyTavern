@@ -2556,9 +2556,12 @@ router.post('/generate', async function (request, response) {
             headers = {
                 'Accept-Language': 'en-US,en',
             };
+            // glm-5.3 and the flash family reject thinking.type=disabled.
+            const zaiModel = String(request.body.model || '');
+            const zaiThinkingLocked = zaiModel === 'glm-5.3' || zaiModel.startsWith('glm-5.3-');
             bodyParams = {
                 thinking: {
-                    type: request.body.include_reasoning ? 'enabled' : 'disabled',
+                    type: (request.body.include_reasoning || zaiThinkingLocked) ? 'enabled' : 'disabled',
                 },
             };
             if (request.body.json_schema) {

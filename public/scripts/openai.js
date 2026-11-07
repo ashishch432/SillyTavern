@@ -5265,6 +5265,11 @@ function getZaiMaxContext(model, isUnlocked) {
     }
 
     const contextMap = {
+        // Longer keys first: lookup is model.includes(key), and 'glm-5' is 200k.
+        'glm-5.3-flashx-legal': max_1mil,
+        'glm-5.3-flashx': max_1mil,
+        'glm-5.3-flash': max_1mil,
+        'glm-5.3': max_1mil,
         'glm-5.2': max_1mil,
         'glm-5.1': max_200k,
         'glm-5-turbo': max_200k,
@@ -6293,10 +6298,12 @@ export function isImageInliningSupported() {
         'kimi-latest',
         // DeepSeek
         'deepseek-v4-flash-vision-exp',
-        // Z.AI (GLM)
+        // Z.AI (GLM). Do not add 'glm-5.3': includes() would mark the text-only model as vision.
         'glm-4.5v',
         'glm-4.6v',
         'glm-5v-turbo',
+        'glm-5.3-flash',
+        'glm-5.3-flashx',
         'autoglm-phone',
         // SiliconFlow
         'Qwen/Qwen3-VL-32B-Instruct',
@@ -6386,10 +6393,12 @@ export function isVideoInliningSupported() {
         'gemini-3',
         'gemini-4',
         'gemma-4',
-        // Z.AI (GLM)
+        // Z.AI (GLM). 'glm-5.3-flash' also covers flashx-legal via includes(); 'glm-5.3' must stay out.
         'glm-4.5v',
         'glm-4.6v',
         'glm-5v-turbo',
+        'glm-5.3-flash',
+        'glm-5.3-flashx',
     ];
 
     switch (oai_settings.chat_completion_source) {
