@@ -454,8 +454,8 @@ export function convertGooglePrompt(messages, model, useSysPrompt, names) {
     const toolNameMap = {};
 
     // https://ai.google.dev/gemini-api/docs/generate-content/whats-new-gemini-3.6#api-changes-and-parameter-updates
-    // Gemini 3.6 and later, including Gemini 4 Argon, reject a trailing model turn.
-    const noPrefillModel = /gemini-4-argon|gemini-3\.[678]-flash|gemini-3\.5-flash-lite/.test(model);
+    // Gemini 3.6 and later, including Gemini 4, reject a trailing model turn.
+    const noPrefillModel = /gemini-4-(?:argon|carbon)|gemini-3\.[678]-flash|gemini-3\.5-flash-lite/.test(model);
 
     const contents = [];
     messages.forEach((message, index) => {
@@ -1305,7 +1305,7 @@ export function calculateGoogleBudgetTokens(maxTokens, reasoningEffort, model) {
 
     function getGemini4ArgonBudget() {
         // https://ai.google.dev/gemini-api/docs/models/gemini-4-argon
-        // Levels are low, medium (default), and high. minimal is rejected.
+        // Carbon uses the same levels: low, medium (default), high. minimal is rejected.
         switch (reasoningEffort) {
             case REASONING_EFFORT.auto:
                 return null;
@@ -1322,7 +1322,7 @@ export function calculateGoogleBudgetTokens(maxTokens, reasoningEffort, model) {
         return null;
     }
 
-    if (/gemini-4-argon/.test(model)) {
+    if (/gemini-4-(?:argon|carbon)/.test(model)) {
         return getGemini4ArgonBudget();
     }
 

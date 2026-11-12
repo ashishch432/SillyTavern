@@ -180,14 +180,15 @@ describe('calculateGoogleBudgetTokens', () => {
         expect(mod.calculateGoogleBudgetTokens(8192, 'max', 'gemini-3.8-flash')).toBe('high');
     });
 
-    test('Gemini 4 Argon uses low, medium, and high thinking levels', () => {
-        expect(mod.calculateGoogleBudgetTokens(8192, 'auto', 'gemini-4-argon')).toBeNull();
-        expect(mod.calculateGoogleBudgetTokens(8192, 'min', 'gemini-4-argon')).toBe('low');
-        expect(mod.calculateGoogleBudgetTokens(8192, 'low', 'gemini-4-argon')).toBe('low');
-        expect(mod.calculateGoogleBudgetTokens(8192, 'medium', 'gemini-4-argon')).toBe('medium');
-        expect(mod.calculateGoogleBudgetTokens(8192, 'high', 'gemini-4-argon')).toBe('high');
-        expect(mod.calculateGoogleBudgetTokens(8192, 'max', 'gemini-4-argon')).toBe('high');
-        expect(mod.calculateGoogleBudgetTokens(8192, 'min', 'gemini-4-argon-cyber-permissive')).toBe('low');
+    test('Gemini 4 Argon and Carbon use low, medium, and high thinking levels', () => {
+        for (const model of ['gemini-4-argon', 'gemini-4-carbon', 'gemini-4-argon-cyber-permissive', 'gemini-4-carbon-cyber-permissive']) {
+            expect(mod.calculateGoogleBudgetTokens(8192, 'auto', model)).toBeNull();
+            expect(mod.calculateGoogleBudgetTokens(8192, 'min', model)).toBe('low');
+            expect(mod.calculateGoogleBudgetTokens(8192, 'low', model)).toBe('low');
+            expect(mod.calculateGoogleBudgetTokens(8192, 'medium', model)).toBe('medium');
+            expect(mod.calculateGoogleBudgetTokens(8192, 'high', model)).toBe('high');
+            expect(mod.calculateGoogleBudgetTokens(8192, 'max', model)).toBe('high');
+        }
     });
 
     test('Gemini 3.6 Flash uses Gemini 3 thinking levels', () => {
@@ -1079,7 +1080,7 @@ describe('convertGooglePrompt', () => {
         expect(result.contents.filter(c => c.role === 'user')).toHaveLength(1);
     });
 
-    for (const model of ['gemini-4-argon', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite']) {
+    for (const model of ['gemini-4-carbon', 'gemini-4-argon', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite']) {
         test(`merges a trailing prefill into the user turn on ${model}`, () => {
             const messages = [
                 { role: 'user', content: 'Hi' },
